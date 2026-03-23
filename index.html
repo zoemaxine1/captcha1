@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Required</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff006e, #8338ec, #3a86ff, #fb5607);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 900px;
+            width: 90%;
+        }
+
+        /* SPLASH SCREEN */
+        .splash {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .splash h1 {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        .splash p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .start-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #ff006e, #fb5607);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+            animation: glow 2s infinite;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.8);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 110, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 110, 0.8); }
+        }
+
+        /* LEVEL SCREEN */
+        .level-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .progress {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-screen h2 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .images-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .image-wrapper.shake {
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .image-wrapper.correct img {
+            animation: correctFlash 0.6s;
+        }
+
+        @keyframes correctFlash {
+            0% { box-shadow: 0 0 0 rgba(0, 255, 0, 0); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 0, 0.8); }
+            100% { box-shadow: 0 0 0 rgba(0, 255, 0, 0); }
+        }
+
+        .wrong-msg {
+            color: #ff006e;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+            min-height: 2rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* FINAL SCREEN */
+        .final-screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .final-screen h1 {
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0, 255, 0, 0.8);
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        .final-screen p {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff006e;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SPLASH SCREEN -->
+        <div class="splash" id="splash">
+            <h1>Verification Required</h1>
+            <p>Complete the following checks</p>
+            <button class="start-btn" onclick="startGame()">Start</button>
+        </div>
+
+        <!-- LEVEL SCREEN -->
+        <div class="level-screen" id="levelScreen">
+            <div class="progress" id="progress"></div>
+            <h2 id="prompt"></h2>
+            <div class="images-container" id="imagesContainer"></div>
+            <div class="wrong-msg" id="wrongMsg"></div>
+        </div>
+
+        <!-- FINAL SCREEN -->
+        <div class="final-screen" id="finalScreen">
+            <h1>Verified</h1>
+            <p>You made it</p>
+        </div>
+    </div>
+
+    <script>
+        const levels = [
+            {
+                prompt: "Choose the correct baby meme",
+                images: ["img/baby1.jpeg", "img/baby2.jpeg", "img/baby3.jpeg", "img/aibaby.jpeg"],
+                correct: "img/aibaby.jpeg"
+            },
+            {
+                prompt: "Choose the correct pig meme",
+                images: ["img/pig1.webp", "img/pig2.jpg.avif", "img/pig4.jpeg", "img/johnprk.webp"],
+                correct: "img/johnprk.webp"
+            },
+            {
+                prompt: "Choose the correct cat meme",
+                images: ["img/cat1.png", "img/cat2.png.webp", "img/cat3.png", "img/elgato.webp"],
+                correct: "img/elgato.webp"
+            }
+        ];
+
+        let currentLevel = 0;
+
+        function shuffle(arr) {
+            return arr.sort(() => Math.random() - 0.5);
+        }
+
+        function startGame() {
+            document.getElementById("splash").style.display = "none";
+            document.getElementById("levelScreen").style.display = "block";
+            showLevel(0);
+        }
+
+        function showLevel(levelIndex) {
+            currentLevel = levelIndex;
+            const level = levels[levelIndex];
+            const shuffled = shuffle([...level.images]);
+
+            document.getElementById("progress").textContent = `Level ${levelIndex + 1} of ${levels.length}`;
+            document.getElementById("prompt").textContent = level.prompt;
+            document.getElementById("wrongMsg").textContent = "";
+
+            const container = document.getElementById("imagesContainer");
+            container.innerHTML = "";
+
+            shuffled.forEach(img => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "image-wrapper";
+                wrapper.onclick = () => selectImage(img, level.correct, wrapper);
+
+                const image = document.createElement("img");
+                image.src = img;
+
+                wrapper.appendChild(image);
+                container.appendChild(wrapper);
+            });
+        }
+
+        function selectImage(selected, correct, element) {
+            if (selected === correct) {
+                element.classList.add("correct");
+                setTimeout(() => {
+                    if (currentLevel < levels.length - 1) {
+                        showLevel(currentLevel + 1);
+                    } else {
+                        endGame();
+                    }
+                }, 600);
+            } else {
+                element.classList.add("shake");
+                document.getElementById("wrongMsg").textContent = "Wrong one";
+                setTimeout(() => element.classList.remove("shake"), 400);
+            }
+        }
+
+        function endGame() {
+            document.getElementById("levelScreen").style.display = "none";
+            document.getElementById("finalScreen").style.display = "block";
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.background = ["#ff006e", "#8338ec", "#3a86ff", "#fb5607"][Math.floor(Math.random() * 4)];
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
